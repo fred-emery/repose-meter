@@ -1,0 +1,50 @@
+\pdfminorversion=0
+\pdfcompresslevel=0
+
+\documentclass{article}
+\usepackage[type=none]{fgruler}
+\usepackage{tikz}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{numerica}
+\usepackage[T1]{fontenc}
+\usepackage{tgbonum}
+\usepackage{multicol}
+
+\newcounter{test}
+
+\newcommand{\addangle}{
+    \edef\currentcount{\the\value{test}}
+    \ifnum\currentcount=15
+        $0$%
+    \else       
+        \stepcounter{test}%
+        \edef\currentcount{\the\value{test}}%
+        \nmcMacros{\currentcount}%
+        \eval{\arctan((2*\currentcount)/5)*57.3}[*2]%
+    \fi
+    }
+
+\begin{document}
+
+\pagenumbering{gobble}
+
+\begin{multicols}{4}
+    \centering
+        {
+        \rulernorotatenum
+        \setcounter{test}{-1}
+        \fgrulerdefnum{\addangle}
+        \fgrulercaptioncm{$\sphericalangle$\textdegree}
+        \ruler{upright}{15cm}
+        }\\
+        {
+        \rulernorotatenum\ruler{upright}{15cm}\\*
+        \tiny{± 0.05 cm}
+        }
+\end{multicols}
+
+
+\end{document}
+
